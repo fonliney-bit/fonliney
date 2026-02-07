@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>铁矿石期货贴水基差</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <h1>铁矿石期货贴水基差</h1>
+          <p class="subtitle">每 5 秒自动刷新，支持自定义数据 API。</p>
+        </div>
+        <button id="settingsToggle" class="btn">设置</button>
+      </header>
+
+      <section class="spot-card">
+        <div>
+          <span class="label">现货参考价</span>
+          <strong id="spotPrice">--</strong>
+        </div>
+        <div>
+          <span class="label">数据更新时间</span>
+          <strong id="lastUpdated">--</strong>
+        </div>
+        <div>
+          <span class="label">数据源</span>
+          <strong id="dataSource">--</strong>
+        </div>
+      </section>
+
+      <section class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>合约</th>
+              <th>价格</th>
+              <th>涨跌额</th>
+              <th>涨跌幅</th>
+              <th>基差</th>
+              <th>年化基差</th>
+              <th>到期日</th>
+              <th>剩余天数</th>
+            </tr>
+          </thead>
+          <tbody id="contractsBody">
+            <tr>
+              <td colspan="8" class="muted">暂无数据</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div id="settingsPanel" class="settings">
+      <div class="settings__card">
+        <div class="settings__header">
+          <h2>数据接口设置</h2>
+          <button id="settingsClose" class="btn btn--ghost">关闭</button>
+        </div>
+        <div class="settings__body">
+          <label class="field">
+            <span>合约行情 API（JSON）</span>
+            <input id="futuresApi" type="text" placeholder="https://..." />
+            <small>期望返回：{ "contracts": [{"code":"I2409","price":890,"change":-5,"pct":-0.56}] }</small>
+          </label>
+          <label class="field">
+            <span>现货价格 API（可选 JSON）</span>
+            <input id="spotApi" type="text" placeholder="https://..." />
+            <small>期望返回：{ "spotPrice": 900 }</small>
+          </label>
+          <label class="field">
+            <span>现货价格（手动覆盖）</span>
+            <input id="spotOverride" type="number" step="0.01" placeholder="例如 900" />
+            <small>若填写，将优先使用该价格计算基差。</small>
+          </label>
+          <label class="field">
+            <span>合约列表（逗号分隔，可选）</span>
+            <input id="contractList" type="text" placeholder="I2409,I2501" />
+            <small>用于过滤合约或补充到期时间。</small>
+          </label>
+          <label class="field">
+            <span>数据源名称</span>
+            <input id="sourceName" type="text" placeholder="例如 Eastmoney / 自建 API" />
+          </label>
+          <div class="settings__actions">
+            <button id="saveSettings" class="btn">保存设置</button>
+            <button id="resetSettings" class="btn btn--ghost">恢复默认</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
